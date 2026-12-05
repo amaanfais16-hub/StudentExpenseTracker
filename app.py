@@ -11,7 +11,11 @@ def register(student_id, name):
 
 
 def add_expense(student_id, description, category, amount):
-    return tracker.add_expense(student_id, description, category, amount)
+    try:
+        amount = float(amount)
+        return tracker.add_expense(student_id, description, category, amount)
+    except (ValueError, TypeError):
+        return "Enter a valid amount."
 
 
 def view_expenses(student_id):
